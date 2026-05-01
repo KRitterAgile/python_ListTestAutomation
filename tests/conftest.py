@@ -5,6 +5,7 @@ CREATE_LIST_PAYLOAD = {
     "UserId": 59248,
     "Name": "ListEngine QA Automated Test",
     "Description": "Created by pytest E2E suite",
+    "Layout": "2042"
 }
 
 
@@ -30,3 +31,31 @@ def created_list(client) -> dict:
 def list_id(created_list) -> int:
     """Convenience fixture — the integer ID of the session's test list."""
     return created_list["Id"]
+
+
+UPDATE_LIST_NAME = "ListEngine QA Automated Test - Updated"
+UPDATE_LIST_DESCRIPTION = "Updated by pytest E2E suite"
+UPDATE_LIST_USER_ID = 59248
+UPDATE_LIST_CLIENT_ID = 3
+
+
+@pytest.fixture(scope="session")
+def updated_list(client, list_id) -> dict:
+    """
+    Updates the session list once and yields the response body.
+    Runs lazily — only when TestListUpdate tests request it, after Get tests have run.
+    """
+    payload = {
+        "Id": list_id,
+        "Status": "DEFINING",
+        "Name": UPDATE_LIST_NAME,
+        "Description": UPDATE_LIST_DESCRIPTION,
+        "UserId": UPDATE_LIST_USER_ID,
+        "ClientId": UPDATE_LIST_CLIENT_ID,
+        "ListCountConfiguration": {"TypeOfCount": "BOTH", "DedupeType": "PERS"},
+        "PricingModel": "STANDARD",
+        "Layout": "2042",
+    }
+    response = client.put("/list", json=payload)
+    assert response.status_code == 200, f"List update failed: {response.text}"
+    yield response.json()
