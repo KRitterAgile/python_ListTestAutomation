@@ -1,0 +1,985 @@
+{
+  "info": {
+    "_postman_id": "3bbe8202-5cff-48fe-b9b5-0baa8c1a305d",
+    "name": "List Engine API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33617462"
+  },
+  "item": [
+    {
+      "name": "Data Definition - Get Active",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/data-definition/active",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "data-definition",
+            "active"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Data Definition - Get Categories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/data-definition/active/categories",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "data-definition",
+            "active",
+            "categories"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Create",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"UserId\": 59248,\r\n    \"Name\": \"Kevins Tests List for List Engine QA 20260210\",\r\n    \"Description\": \"Simple Test Description\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/list",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Get by Id",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "listId",
+            "value": "150346",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{server}}/list/{{list_id}}",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "{{list_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lists Get by Filters",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/lists?userId=59248&clientId=3&offset=0&limit=1000",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "lists"
+          ],
+          "query": [
+            {
+              "key": "userId",
+              "value": "59248"
+            },
+            {
+              "key": "clientId",
+              "value": "3"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            },
+            {
+              "key": "limit",
+              "value": "1000"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Update",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"Id\": {{list_id}},\r\n  \"Status\": \"DEFINING\",\r\n  \"Name\": \"Kevins New Test List for List Engine 20260210\",\r\n  \"Description\": \"Description for Kevins Test List Updated\",\r\n  \"UserId\": 59248,\r\n  \"ClientId\": 3,\r\n  \"ListCountConfiguration\": {\r\n        \"TypeOfCount\": \"BOTH\",\r\n        \"DedupeType\": \"PERS\"\r\n    },\r\n    \"PricingModel\": \"STANDARD\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/list",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Segment Create",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"ListId\": {{list_id}},\r\n    \"Name\": \"Buildings\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/list/{{list_id}}/segment",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "{{list_id}}",
+            "segment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Segment Update",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"Id\": {{segment_2}},\r\n    \"Name\": \"Seg 2 UPDATED SEG\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/list/{{segment_2}}/segment",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "{{segment_2}}",
+            "segment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Segment Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/list/{{list_id}}/segment/433088",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "{{list_id}}",
+            "segment",
+            "433088"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Segment Get by Id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/list/{{list_id}}/segment/{{segment_1}}",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "{{list_id}}",
+            "segment",
+            "{{segment_1}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Segment Copy",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/list/{{list_id}}/segment/{{segment_2}}/copy",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "{{list_id}}",
+            "segment",
+            "{{segment_2}}",
+            "copy"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Segments Resort",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"SegmentIds\": [\r\n        433078,{{segment_2}},{{segment_1}},{{segment_3}}\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/list/{{list_id}}/segments/resort",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "{{list_id}}",
+            "segments",
+            "resort"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Layout Get by Id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/layout/19",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "layout",
+            "19"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Layouts Get by Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/layouts?category=\"Public\"",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "layouts"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "\"Public\""
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Output Field Create",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fieldId\": 75\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/list/{{list_id}}/output-field",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "{{list_id}}",
+            "output-field"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Output Field Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/list/151051/output-field/71",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "151051",
+            "output-field",
+            "71"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Output Fields Get for List",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/list/151050/output-fields",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "151050",
+            "output-fields"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Output Fields Resort",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"FieldIds\": [\r\n        75,71\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/list/{{list_id}}/output-fields/resort",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "{{list_id}}",
+            "output-fields",
+            "resort"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UHP - Segment Detail Create - Discrete",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"SegmentId\": {{segment_1}},\r\n    \"Ids\": [ 0 ],\r\n    \"SegmentType\": \"DISCRETE\",\r\n    \"SegmentSubType\": \"PERSONNEL\",\r\n    \"Values\": [\r\n        \"16\", \"18\"\r\n    ],\r\n    \"DataDefinition\": {\r\n        \"FieldId\": 75\r\n    },\r\n    \"Restriction\": \"Include\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/segment/455555/segment-detail",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "455555",
+            "segment-detail"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Segment Detail Create - Discrete",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"SegmentId\": {{segment_1}},\r\n    \"Ids\": [ 0 ],\r\n    \"SegmentType\": \"DISCRETE\",\r\n    \"SegmentSubType\": \"PERSONNEL\",\r\n    \"Values\": [\r\n        \"16\", \"18\"\r\n    ],\r\n    \"DataDefinition\": {\r\n        \"FieldId\": 75\r\n    },\r\n    \"Restriction\": \"Include\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/segment/{{segment_1}}/segment-detail",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "{{segment_1}}",
+            "segment-detail"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Segment Detail Create - Range",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"SegmentId\": {{segment_2}},\r\n    \"Ids\": [ 0 ],\r\n    \"SegmentType\": \"RANGE\",\r\n    \"LowValue\": \"30000\",\r\n    \"HighValue\": \"60000\",\r\n    \"DataDefinition\": {\r\n        \"FieldId\": 193,\r\n        \"FieldDisplayName\": \"Median Household Income\",\r\n        \"FieldOutputName\": \"Median_Household_Income\",\r\n        \"FieldDescription\": \"Median Household Income by ZIP code\"\r\n    },\r\n    \"Restriction\": \"Include\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/segment/{{segment_2}}/segment-detail",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "{{segment_2}}",
+            "segment-detail"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Segment Detail Create - Zip Radius",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"SegmentId\": {{segment_2}},\r\n    \"Ids\": [ 0 ],\r\n    \"SegmentType\": \"ZIPRADIUS\",\r\n    \"ZipCode\": \"54703\",\r\n    \"Radius\": \"50\",\r\n    \"DataDefinition\": {\r\n        \"FieldId\": 204,\r\n        \"FieldDisplayName\": \"ZIP Radius\",\r\n        \"FieldOutputName\": \"Mailing_Zip_5\",\r\n        \"FieldDescription\": \"Allows for the inclusion of institutions (based on list specification) within a specified number of miles of a zip codeULL\"\r\n    },\r\n    \"Restriction\": \"Include\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/segment/{{segment_2}}/segment-detail",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "{{segment_2}}",
+            "segment-detail"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "N/A Not Implemented Yet - Segment Detail Create - Suppression",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"SegmentId\": 432481,\r\n    \"Ids\": [ 0 ],\r\n    \"SegmentType\": \"Suppression\",    \r\n    \"DataDefinition\": {\r\n        \"FieldId\": 272,\r\n        \"FieldDisplayName\": \"Segment Suppression\",\r\n        \"FieldOutputName\": \"Segment_Suppression\",\r\n        \"FieldDescription\": \"This select will allow to specify files that will contain Institutions, Personnel or Email Addresses that are to be suppressed from this segment.\"\r\n    },\r\n    \"Restriction\": \"Include\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/segment/432481/segment-detail",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "432481",
+            "segment-detail"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Segment Detail Update - Discrete",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"SegmentId\": {{segment_1}},\r\n    \"Ids\": [ 51859621 ],\r\n    \"SegmentType\": \"DISCRETE\",\r\n    \"SegmentSubType\": \"PERSONNEL\",\r\n    \"Values\": [\r\n        \"40\", \"41\"\r\n    ],\r\n    \"DataDefinition\": {\r\n        \"FieldId\": 75\r\n    },\r\n    \"Restriction\": \"Exclude\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/segment/{{segment_1}}/segment-detail",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "{{segment_1}}",
+            "segment-detail"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UHP - Segment Detail Update - Discrete",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"SegmentId\": {{segment_1}},\r\n    \"Ids\": [ 50509503 ],\r\n    \"SegmentType\": \"DISCRETE\",\r\n    \"SegmentSubType\": \"PERSONNEL\",\r\n    \"Values\": [\r\n        \"16\", \"18\"\r\n    ],\r\n    \"DataDefinition\": {\r\n        \"FieldId\": 75\r\n    },\r\n    \"Restriction\": \"Include\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/segment/433074/segment-detail",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "433074",
+            "segment-detail"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Segment Detail Update - Range",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"SegmentId\": {{segment_2}},\r\n    \"Ids\": [ 50509409 ],\r\n    \"SegmentType\": \"RANGE\",\r\n    \"LowValue\": \"50000\",\r\n    \"HighValue\": \"100000\",\r\n    \"DataDefinition\": {\r\n        \"FieldId\": 193,\r\n        \"FieldDisplayName\": \"Enrollment\",\r\n        \"FieldOutputName\": \"Enrollment\",\r\n        \"FieldDescription\": \"Description for Enrollment\"\r\n    },\r\n    \"Restriction\": \"Exclude\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/segment/{{segment_2}}/segment-detail",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "{{segment_2}}",
+            "segment-detail"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Segment Detail Update - Zip Radius",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"SegmentId\": {{segment_2}},\r\n    \"Ids\": [ 50509465 ],\r\n    \"SegmentType\": \"ZIPRADIUS\",\r\n    \"ZipCode\": \"67337\",\r\n    \"Radius\": \"80\",\r\n    \"DataDefinition\": {\r\n        \"FieldId\": 204,\r\n        \"FieldDisplayName\": \"ZIP Radius\",\r\n        \"FieldOutputName\": \"Mailing_Zip_5\",\r\n        \"FieldDescription\": \"Description for Zip Radius\"\r\n    },\r\n    \"Restriction\": \"Include\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/segment/{{segment_2}}/segment-detail",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "{{segment_2}}",
+            "segment-detail"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "N/A Not Implemented Yet - Segment Detail Update - Suppression",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"SegmentId\": 424920,\r\n    \"Ids\": [ 0 ],\r\n    \"SegmentType\": \"Suppression\",    \r\n    \"DataDefinition\": {\r\n        \"FieldId\": 272,\r\n        \"FieldDisplayName\": \"Segment Suppression\",\r\n        \"FieldOutputName\": \"Segment_Suppression\",\r\n        \"FieldDescription\": \"This select will allow to specify files that will contain Institutions, Personnel or Email Addresses that are to be suppressed from this segment.\"\r\n    },\r\n    \"Restriction\": \"Include\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/segment/432483/segment-detail",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "432483",
+            "segment-detail"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Segment Detail Get by Id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/segment/433075/segment-detail/50509508",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "433075",
+            "segment-detail",
+            "50509508"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Segment Detail Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/segment/{{segment_2}}/segment-detail/51859623",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "{{segment_2}}",
+            "segment-detail",
+            "51859623"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UHP - Segment Detail Delete Copy",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{server}}/segment/{{segment_1}}/segment-detail/50355315",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "segment",
+            "{{segment_1}}",
+            "segment-detail",
+            "50355315"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Run for Counts",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"TypeOfCount\": \"EMAIL\",\r\n    \"DedupeType\": \"EMAIL\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/list/153001/count",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "153001",
+            "count"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Run for Output",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/list/151050/output/sync",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "151050",
+            "output",
+            "sync"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Run for Output Stream",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{server}}/list/153001/output/stream",
+          "host": [
+            "{{server}}"
+          ],
+          "path": [
+            "list",
+            "153001",
+            "output",
+            "stream"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Run for Output Stream",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/list/153001/output/stream",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "list",
+                "153001",
+                "output",
+                "stream"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Content-Type",
+              "value": "text/event-stream"
+            },
+            {
+              "key": "Server",
+              "value": "Microsoft-IIS/10.0"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 10 Feb 2026 23:28:41 GMT"
+            }
+          ],
+          "cookie": [],
+          "body": "data: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"VALE HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Jim\",\"Last_Name\":\"Schaffeld\",\"Suffix\":\"\",\"Email_Address\":\"jim.schaffeld@valesd.org\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674396\",\"Personnel_UID\":\"23867683\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"HARRISBURG HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Douglas\",\"Last_Name\":\"Ellis\",\"Suffix\":\"\",\"Email_Address\":\"doug.ellis@harrisburg.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674407\",\"Personnel_UID\":\"16647448\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"HILLSBORO HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Wayne\",\"Last_Name\":\"Clift\",\"Suffix\":\"\",\"Email_Address\":\"cliftw@hsd.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674435\",\"Personnel_UID\":\"27966550\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"LIBERTY HIGH SCHOOL\",\"Prefix\":\"\",\"First_Name\":\"Steffan\",\"Last_Name\":\"Ledgerwood\",\"Suffix\":\"\",\"Email_Address\":\"ledgerws@hsd.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674449\",\"Personnel_UID\":\"15513925\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"BANKS HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Karl\",\"Last_Name\":\"Bledsoe\",\"Suffix\":\"\",\"Email_Address\":\"karlb@banks.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674542\",\"Personnel_UID\":\"22905642\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"WILLAMETTE HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Christopher\",\"Last_Name\":\"McGowan\",\"Suffix\":\"\",\"Email_Address\":\"chris.mcgowan@bethel.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674628\",\"Personnel_UID\":\"18679370\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"COQUILLE HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"John\",\"Last_Name\":\"Ward\",\"Suffix\":\"\",\"Email_Address\":\"jward@coquille.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674700\",\"Personnel_UID\":\"27380278\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"COVE SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Erich\",\"Last_Name\":\"Dressen\",\"Suffix\":\"\",\"Email_Address\":\"erich.dressen@covesd.org\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674718\",\"Personnel_UID\":\"16647571\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"MARSHFIELD SENIOR HIGH SCHOOL\",\"Prefix\":\"\",\"First_Name\":\"Adrian\",\"Last_Name\":\"Deleon\",\"Suffix\":\"\",\"Email_Address\":\"\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674726\",\"Personnel_UID\":\"25182793\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"MARSHFIELD SENIOR HIGH SCHOOL\",\"Prefix\":\"Ms\",\"First_Name\":\"Rachel\",\"Last_Name\":\"Lyon\",\"Suffix\":\"\",\"Email_Address\":\"rachelly@coos-bay.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674726\",\"Personnel_UID\":\"28927225\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"CROOK COUNTY HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Jason\",\"Last_Name\":\"Mumm\",\"Suffix\":\"\",\"Email_Address\":\"jason.mumm@crookcountyschools.org\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674737\",\"Personnel_UID\":\"27383189\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"DAYTON JUNIOR HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Jeremy\",\"Last_Name\":\"Bione\",\"Suffix\":\"\",\"Email_Address\":\"jeremy.bione@dayton.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674771\",\"Personnel_UID\":\"33364638\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"DUFUR SCHOOL\",\"Prefix\":\"Ms\",\"First_Name\":\"Jody\",\"Last_Name\":\"Weaver\",\"Suffix\":\"\",\"Email_Address\":\"jody.weaver@dufur.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674780\",\"Personnel_UID\":\"21855109\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"GRANTS PASS HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Landon\",\"Last_Name\":\"Ashcroft\",\"Suffix\":\"\",\"Email_Address\":\"lashcroft@grantspass.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674897\",\"Personnel_UID\":\"35853084\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"HERMISTON HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"John\",\"Last_Name\":\"Fisher\",\"Suffix\":\"\",\"Email_Address\":\"john.fisher@hermiston.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674927\",\"Personnel_UID\":\"24141783\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"HOOD RIVER VALLEY HIGH SCHOOL\",\"Prefix\":\"\",\"First_Name\":\"Ryan\",\"Last_Name\":\"Bahn\",\"Suffix\":\"\",\"Email_Address\":\"ryan.bahn@hoodriver.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674939\",\"Personnel_UID\":\"32765923\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"BRIXNER JUNIOR HIGH SCHOOL\",\"Prefix\":\"Ms\",\"First_Name\":\"Laura\",\"Last_Name\":\"Nickerson\",\"Suffix\":\"\",\"Email_Address\":\"nickersonl@kcsd.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"674999\",\"Personnel_UID\":\"16032140\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"OREGON CITY HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Brent\",\"Last_Name\":\"Leong\",\"Suffix\":\"\",\"Email_Address\":\"brent.leong@orecity.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675227\",\"Personnel_UID\":\"15474428\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"PENDLETON HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Zach\",\"Last_Name\":\"Gaulke\",\"Suffix\":\"\",\"Email_Address\":\"zgaulke@pendletonsd.org\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675243\",\"Personnel_UID\":\"21999100\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"ROSEWAY HEIGHTS K-8 SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Travis\",\"Last_Name\":\"Bewley\",\"Suffix\":\"\",\"Email_Address\":\"tbewley@pps.net\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675301\",\"Personnel_UID\":\"32761627\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"OCKLEY GREEN MIDDLE SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Jonathan\",\"Last_Name\":\"Tharp\",\"Suffix\":\"\",\"Email_Address\":\"jtharp@pps.net\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675322\",\"Personnel_UID\":\"18803984\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"US GRANT HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Nick\",\"Last_Name\":\"Fenger\",\"Suffix\":\"\",\"Email_Address\":\"nfenger@pps.net\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675345\",\"Personnel_UID\":\"11383899\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"LINCOLN HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Adam\",\"Last_Name\":\"McQueen\",\"Suffix\":\"\",\"Email_Address\":\"amcqueen@pps.net\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675347\",\"Personnel_UID\":\"21646318\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"ALLIANCE HIGH SCHOOL @ MEEK CAMPUS\",\"Prefix\":\"Mr\",\"First_Name\":\"Jerry\",\"Last_Name\":\"Eaton\",\"Suffix\":\"\",\"Email_Address\":\"jeaton@pps.net\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675374\",\"Personnel_UID\":\"17287174\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"HAUTON B LEE MIDDLE SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"James\",\"Last_Name\":\"Anderson\",\"Suffix\":\"\",\"Email_Address\":\"jaanderson@rsd7.net\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675405\",\"Personnel_UID\":\"16032475\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"HAUTON B LEE MIDDLE SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Stephen\",\"Last_Name\":\"Anderson\",\"Suffix\":\"\",\"Email_Address\":\"smanderson@rsd7.net\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675405\",\"Personnel_UID\":\"16032485\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"JOHN C FREMONT MIDDLE SCHOOL\",\"Prefix\":\"Ms\",\"First_Name\":\"Megan\",\"Last_Name\":\"Dee\",\"Suffix\":\"\",\"Email_Address\":\"mdee@roseburg.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675433\",\"Personnel_UID\":\"35071144\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"JOSEPH LANE MIDDLE SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Steve\",\"Last_Name\":\"Kiepert\",\"Suffix\":\"\",\"Email_Address\":\"skiepert@roseburg.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675434\",\"Personnel_UID\":\"23948468\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"STEPHENS MIDDLE SCHOOL\",\"Prefix\":\"Ms\",\"First_Name\":\"Pamella\",\"Last_Name\":\"Eiter\",\"Suffix\":\"\",\"Email_Address\":\"eiter_pamella@salkeiz.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675440\",\"Personnel_UID\":\"23681189\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"JANE GOODALL ENVIRONMENTAL MIDDLE CHARTER SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Nathan\",\"Last_Name\":\"Suderman\",\"Suffix\":\"\",\"Email_Address\":\"suderman_nathan@salkeiz.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675496\",\"Personnel_UID\":\"16704330\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"COTTAGE GROVE HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Nathan\",\"Last_Name\":\"Farrell\",\"Suffix\":\"\",\"Email_Address\":\"nathan.farrell@slane.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675569\",\"Personnel_UID\":\"36586392\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"SOUTH UMPQUA HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Joshua\",\"Last_Name\":\"Zietlow\",\"Suffix\":\"\",\"Email_Address\":\"joshua.zietlow@susd.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675578\",\"Personnel_UID\":\"22610748\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"UMATILLA HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Kyle\",\"Last_Name\":\"Sipe\",\"Suffix\":\"\",\"Email_Address\":\"sipek@umatillasd.org\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675654\",\"Personnel_UID\":\"16815639\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"UNION HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"John\",\"Last_Name\":\"Townsend\",\"Suffix\":\"\",\"Email_Address\":\"john.townsend@unionsd5.org\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675656\",\"Personnel_UID\":\"31703014\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"WEST LINN HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Timothy\",\"Last_Name\":\"Manes\",\"Suffix\":\"\",\"Email_Address\":\"manest@wlwv.k12.or.us\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"675670\",\"Personnel_UID\":\"23983606\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"VALLEY CATHOLIC HIGH SCHOOL\",\"Prefix\":\"\",\"First_Name\":\"Kinsey\",\"Last_Name\":\"Welsh\",\"Suffix\":\"\",\"Email_Address\":\"knwelsh@valleycatholic.org\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"767528\",\"Personnel_UID\":\"35351390\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"JESUIT HIGH SCHOOL (9 12) COED\",\"Prefix\":\"Ms\",\"First_Name\":\"Patty\",\"Last_Name\":\"White\",\"Suffix\":\"\",\"Email_Address\":\"pwhite@jesuitportland.org\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"767530\",\"Personnel_UID\":\"27757365\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"HOLY CROSS CATHOLIC (K 8)\",\"Prefix\":\"Ms\",\"First_Name\":\"Melissa\",\"Last_Name\":\"Walker\",\"Suffix\":\"\",\"Email_Address\":\"mwalker@archdpdx.org\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"767531\",\"Personnel_UID\":\"38177325\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"CASCADES ACADEMY OF CENTRAL OREGON\",\"Prefix\":\"Mr\",\"First_Name\":\"Paul\",\"Last_Name\":\"Snape\",\"Suffix\":\"\",\"Email_Address\":\"snape@cascadesacademy.org\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"782447\",\"Personnel_UID\":\"23779425\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"LASALLE COLLEGE PREPARATORY HIGH SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Aaron\",\"Last_Name\":\"Milam\",\"Suffix\":\"\",\"Email_Address\":\"amilam@lsprep.org\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"782594\",\"Personnel_UID\":\"38194242\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"CROSSPOINT CHRISTIAN SCHOOL - TRIAD CAMPUS\",\"Prefix\":\"Mr\",\"First_Name\":\"John\",\"Last_Name\":\"Cooper\",\"Suffix\":\"\",\"Email_Address\":\"john.cooper@crosspointchristian.org\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"782773\",\"Personnel_UID\":\"31745923\"}}\n\ndata: {\"TableName\":\"Order_153001\",\"Fields\":{\"Institution_Long_Name\":\"CROSSHILL CHRISTIAN SCHOOL\",\"Prefix\":\"Mr\",\"First_Name\":\"Paul\",\"Last_Name\":\"Zukowski\",\"Suffix\":\"\",\"Email_Address\":\"pzukowski@crosshillchristian.com\",\"Keycode\":\"\",\"Title\":\"Robotics Teacher\",\"Segment_Seq\":\"1\",\"Inst_UID\":\"782810\",\"Personnel_UID\":\"35280421\"}}\n\ndata: {\"TableName\":\"End\\n\",\"Fields\":{}}\n\n"
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "local",
+      "value": "http://localhost:5277/api",
+      "disabled": true
+    },
+    {
+      "key": "server",
+      "value": "https://testlistengineapi.agile-ed.com/api"
+    },
+    {
+      "key": "list_id",
+      "value": ""
+    },
+    {
+      "key": "segment_1",
+      "value": ""
+    },
+    {
+      "key": "segment_2",
+      "value": ""
+    },
+    {
+      "key": "segment_3",
+      "value": ""
+    }
+  ]
+}
