@@ -1,0 +1,2 @@
+# ListTestAutomation
+This application is a test application designed to run a full list through the ListEngine API to test all endpoints.  It will form the basis for the End-To-End test suite added later.
