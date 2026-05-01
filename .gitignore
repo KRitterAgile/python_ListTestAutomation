@@ -1,0 +1,78 @@
+# PyCharm IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Personal IDE settings
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/dictionaries/
+.idea/dataSources/
+.idea/dataSources.ids
+.idea/sqlDataSources.xml
+.idea/dynamic.xml
+.idea/uiDesigner.xml
+
+# Python interpreter and environment
+venv/
+.venv/
+env/
+ENV/
+.python-version
+.pyenv
+
+# Database files
+*.db
+*.sqlite3
+database.db
+local.db
+
+# Debug and profiling
+.debugger/
+profiler_output/
+*.prof
+*.pstats
+coverage_html/
+
+# Local configuration
+.env
+.env.local
+local_settings.py
+personal_config.py
+
+# Cache and temporary files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.cache/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+test_output/
+
+# Documentation builds
+docs/_build/
+docs/build/
+site/
+
+# Logs
+*.log
+debug.log
+app.log
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
