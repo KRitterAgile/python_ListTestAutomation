@@ -48,6 +48,6 @@ class TestOutputFieldDelete:
     def test_delete_returns_200(self, client, list_id):
         create = client.post(f"/list/{list_id}/output-field", json={"fieldId": 72})
         assert create.status_code == 200
-        field_id = create.json()["FieldId"]
+        field_id = create.json()["Id"]
         response = client.delete(f"/list/{list_id}/output-field/{field_id}")
         assert response.status_code == 200

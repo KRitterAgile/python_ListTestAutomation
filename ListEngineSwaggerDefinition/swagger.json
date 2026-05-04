@@ -15,22 +15,22 @@
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/ListBase"
+                "$ref": "#/components/schemas/ListBaseDTO"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ListBase"
+                "$ref": "#/components/schemas/ListBaseDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/ListBase"
+                "$ref": "#/components/schemas/ListBaseDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/ListBase"
+                "$ref": "#/components/schemas/ListBaseDTO"
               }
             }
           },
@@ -42,17 +42,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/List"
+                  "$ref": "#/components/schemas/ListDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/List"
+                  "$ref": "#/components/schemas/ListDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/List"
+                  "$ref": "#/components/schemas/ListDTO"
                 }
               }
             }
@@ -68,22 +68,22 @@
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/List"
+                "$ref": "#/components/schemas/ListDTO"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/List"
+                "$ref": "#/components/schemas/ListDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/List"
+                "$ref": "#/components/schemas/ListDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/List"
+                "$ref": "#/components/schemas/ListDTO"
               }
             }
           },
@@ -95,17 +95,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/List"
+                  "$ref": "#/components/schemas/ListDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/List"
+                  "$ref": "#/components/schemas/ListDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/List"
+                  "$ref": "#/components/schemas/ListDTO"
                 }
               }
             }
@@ -138,17 +138,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/List"
+                  "$ref": "#/components/schemas/ListDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/List"
+                  "$ref": "#/components/schemas/ListDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/List"
+                  "$ref": "#/components/schemas/ListDTO"
                 }
               }
             }
@@ -207,17 +207,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/CountResponse"
+                  "$ref": "#/components/schemas/CountResponseDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CountResponse"
+                  "$ref": "#/components/schemas/CountResponseDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CountResponse"
+                  "$ref": "#/components/schemas/CountResponseDTO"
                 }
               }
             }
@@ -249,22 +249,22 @@
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateSegmentRequest"
+                "$ref": "#/components/schemas/CreateSegmentRequestDTO"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateSegmentRequest"
+                "$ref": "#/components/schemas/CreateSegmentRequestDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateSegmentRequest"
+                "$ref": "#/components/schemas/CreateSegmentRequestDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateSegmentRequest"
+                "$ref": "#/components/schemas/CreateSegmentRequestDTO"
               }
             }
           },
@@ -276,17 +276,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Segment"
+                  "$ref": "#/components/schemas/SegmentDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Segment"
+                  "$ref": "#/components/schemas/SegmentDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Segment"
+                  "$ref": "#/components/schemas/SegmentDTO"
                 }
               }
             }
@@ -316,22 +316,22 @@
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/Segment"
+                "$ref": "#/components/schemas/SegmentDTO"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Segment"
+                "$ref": "#/components/schemas/SegmentDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Segment"
+                "$ref": "#/components/schemas/SegmentDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Segment"
+                "$ref": "#/components/schemas/SegmentDTO"
               }
             }
           },
@@ -343,17 +343,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Segment"
+                  "$ref": "#/components/schemas/SegmentDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Segment"
+                  "$ref": "#/components/schemas/SegmentDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Segment"
+                  "$ref": "#/components/schemas/SegmentDTO"
                 }
               }
             }
@@ -396,17 +396,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Segment"
+                  "$ref": "#/components/schemas/SegmentDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Segment"
+                  "$ref": "#/components/schemas/SegmentDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Segment"
+                  "$ref": "#/components/schemas/SegmentDTO"
                 }
               }
             }
@@ -483,17 +483,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Segment"
+                  "$ref": "#/components/schemas/SegmentDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Segment"
+                  "$ref": "#/components/schemas/SegmentDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Segment"
+                  "$ref": "#/components/schemas/SegmentDTO"
                 }
               }
             }
@@ -524,22 +524,22 @@
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/SegmentsResortRequest"
+                "$ref": "#/components/schemas/SegmentsResortRequestDTO"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SegmentsResortRequest"
+                "$ref": "#/components/schemas/SegmentsResortRequestDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/SegmentsResortRequest"
+                "$ref": "#/components/schemas/SegmentsResortRequestDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/SegmentsResortRequest"
+                "$ref": "#/components/schemas/SegmentsResortRequestDTO"
               }
             }
           },
@@ -553,7 +553,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Segment"
+                    "$ref": "#/components/schemas/SegmentDTO"
                   }
                 }
               },
@@ -561,7 +561,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Segment"
+                    "$ref": "#/components/schemas/SegmentDTO"
                   }
                 }
               },
@@ -569,7 +569,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Segment"
+                    "$ref": "#/components/schemas/SegmentDTO"
                   }
                 }
               }
@@ -602,22 +602,22 @@
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/SegmentDetailBase"
+                "$ref": "#/components/schemas/SegmentDetailBaseDTO"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SegmentDetailBase"
+                "$ref": "#/components/schemas/SegmentDetailBaseDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/SegmentDetailBase"
+                "$ref": "#/components/schemas/SegmentDetailBaseDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/SegmentDetailBase"
+                "$ref": "#/components/schemas/SegmentDetailBaseDTO"
               }
             }
           },
@@ -629,17 +629,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentDetailBase"
+                  "$ref": "#/components/schemas/SegmentDetailBaseDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentDetailBase"
+                  "$ref": "#/components/schemas/SegmentDetailBaseDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentDetailBase"
+                  "$ref": "#/components/schemas/SegmentDetailBaseDTO"
                 }
               }
             }
@@ -669,22 +669,22 @@
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/SegmentDetailBase"
+                "$ref": "#/components/schemas/SegmentDetailBaseDTO"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SegmentDetailBase"
+                "$ref": "#/components/schemas/SegmentDetailBaseDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/SegmentDetailBase"
+                "$ref": "#/components/schemas/SegmentDetailBaseDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/SegmentDetailBase"
+                "$ref": "#/components/schemas/SegmentDetailBaseDTO"
               }
             }
           },
@@ -696,17 +696,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentDetailBase"
+                  "$ref": "#/components/schemas/SegmentDetailBaseDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentDetailBase"
+                  "$ref": "#/components/schemas/SegmentDetailBaseDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentDetailBase"
+                  "$ref": "#/components/schemas/SegmentDetailBaseDTO"
                 }
               }
             }
@@ -749,17 +749,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentDetailBase"
+                  "$ref": "#/components/schemas/SegmentDetailBaseDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentDetailBase"
+                  "$ref": "#/components/schemas/SegmentDetailBaseDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SegmentDetailBase"
+                  "$ref": "#/components/schemas/SegmentDetailBaseDTO"
                 }
               }
             }
@@ -828,7 +828,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ListOutputField"
+                    "$ref": "#/components/schemas/ListOutputFieldDTO"
                   }
                 }
               },
@@ -836,7 +836,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ListOutputField"
+                    "$ref": "#/components/schemas/ListOutputFieldDTO"
                   }
                 }
               },
@@ -844,7 +844,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ListOutputField"
+                    "$ref": "#/components/schemas/ListOutputFieldDTO"
                   }
                 }
               }
@@ -877,22 +877,22 @@
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/ListOutputFieldBase"
+                "$ref": "#/components/schemas/ListOutputFieldBaseDTO"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ListOutputFieldBase"
+                "$ref": "#/components/schemas/ListOutputFieldBaseDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/ListOutputFieldBase"
+                "$ref": "#/components/schemas/ListOutputFieldBaseDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/ListOutputFieldBase"
+                "$ref": "#/components/schemas/ListOutputFieldBaseDTO"
               }
             }
           },
@@ -904,17 +904,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListOutputField"
+                  "$ref": "#/components/schemas/ListOutputFieldDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListOutputField"
+                  "$ref": "#/components/schemas/ListOutputFieldDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListOutputField"
+                  "$ref": "#/components/schemas/ListOutputFieldDTO"
                 }
               }
             }
@@ -922,7 +922,7 @@
         }
       }
     },
-    "/api/list/{listId}/output-field/{fieldId}": {
+    "/api/list/{listId}/output-field/{id}": {
       "delete": {
         "tags": [
           "List"
@@ -931,9 +931,9 @@
         "description": "Deletes an output field configuration",
         "parameters": [
           {
-            "name": "fieldId",
+            "name": "id",
             "in": "path",
-            "description": "Id of the Data def. field",
+            "description": "Id of the record in ListOutputFields",
             "required": true,
             "schema": {
               "type": "integer",
@@ -981,22 +981,22 @@
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/OutputFieldsResortRequest"
+                "$ref": "#/components/schemas/OutputFieldsResortRequestDTO"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/OutputFieldsResortRequest"
+                "$ref": "#/components/schemas/OutputFieldsResortRequestDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/OutputFieldsResortRequest"
+                "$ref": "#/components/schemas/OutputFieldsResortRequestDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/OutputFieldsResortRequest"
+                "$ref": "#/components/schemas/OutputFieldsResortRequestDTO"
               }
             }
           },
@@ -1010,7 +1010,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ListOutputField"
+                    "$ref": "#/components/schemas/ListOutputFieldDTO"
                   }
                 }
               },
@@ -1018,7 +1018,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ListOutputField"
+                    "$ref": "#/components/schemas/ListOutputFieldDTO"
                   }
                 }
               },
@@ -1026,7 +1026,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/ListOutputField"
+                    "$ref": "#/components/schemas/ListOutputFieldDTO"
                   }
                 }
               }
@@ -1049,7 +1049,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/DataDefinition"
+                    "$ref": "#/components/schemas/DataDefinitionDTO"
                   }
                 }
               },
@@ -1057,7 +1057,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/DataDefinition"
+                    "$ref": "#/components/schemas/DataDefinitionDTO"
                   }
                 }
               },
@@ -1065,7 +1065,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/DataDefinition"
+                    "$ref": "#/components/schemas/DataDefinitionDTO"
                   }
                 }
               }
@@ -1088,7 +1088,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/DataDefinitionSelectCategory"
+                    "$ref": "#/components/schemas/DataDefinitionCategoryDTO"
                   }
                 }
               },
@@ -1096,7 +1096,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/DataDefinitionSelectCategory"
+                    "$ref": "#/components/schemas/DataDefinitionCategoryDTO"
                   }
                 }
               },
@@ -1104,7 +1104,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/DataDefinitionSelectCategory"
+                    "$ref": "#/components/schemas/DataDefinitionCategoryDTO"
                   }
                 }
               }
@@ -1127,7 +1127,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/JobCodeCategory"
+                    "$ref": "#/components/schemas/JobCodeCategoryDTO"
                   }
                 }
               },
@@ -1135,7 +1135,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/JobCodeCategory"
+                    "$ref": "#/components/schemas/JobCodeCategoryDTO"
                   }
                 }
               },
@@ -1143,7 +1143,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/JobCodeCategory"
+                    "$ref": "#/components/schemas/JobCodeCategoryDTO"
                   }
                 }
               }
@@ -1177,7 +1177,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Layout"
+                    "$ref": "#/components/schemas/LayoutDTO"
                   }
                 }
               },
@@ -1185,7 +1185,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Layout"
+                    "$ref": "#/components/schemas/LayoutDTO"
                   }
                 }
               },
@@ -1193,7 +1193,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Layout"
+                    "$ref": "#/components/schemas/LayoutDTO"
                   }
                 }
               }
@@ -1227,17 +1227,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Layout"
+                  "$ref": "#/components/schemas/LayoutDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Layout"
+                  "$ref": "#/components/schemas/LayoutDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Layout"
+                  "$ref": "#/components/schemas/LayoutDTO"
                 }
               }
             }
@@ -1269,22 +1269,22 @@
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/ListCountConfiguration"
+                "$ref": "#/components/schemas/ListCountConfigurationDTO"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ListCountConfiguration"
+                "$ref": "#/components/schemas/ListCountConfigurationDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/ListCountConfiguration"
+                "$ref": "#/components/schemas/ListCountConfigurationDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/ListCountConfiguration"
+                "$ref": "#/components/schemas/ListCountConfigurationDTO"
               }
             }
           }
@@ -1295,17 +1295,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListCount"
+                  "$ref": "#/components/schemas/ListCountDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListCount"
+                  "$ref": "#/components/schemas/ListCountDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListCount"
+                  "$ref": "#/components/schemas/ListCountDTO"
                 }
               }
             }
@@ -1379,22 +1379,22 @@
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/ListCountConfiguration"
+                "$ref": "#/components/schemas/ListCountConfigurationDTO"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ListCountConfiguration"
+                "$ref": "#/components/schemas/ListCountConfigurationDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/ListCountConfiguration"
+                "$ref": "#/components/schemas/ListCountConfigurationDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/ListCountConfiguration"
+                "$ref": "#/components/schemas/ListCountConfigurationDTO"
               }
             }
           }
@@ -1405,17 +1405,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListOutputAsync"
+                  "$ref": "#/components/schemas/ListOutputAsyncDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListOutputAsync"
+                  "$ref": "#/components/schemas/ListOutputAsyncDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListOutputAsync"
+                  "$ref": "#/components/schemas/ListOutputAsyncDTO"
                 }
               }
             }
@@ -1509,7 +1509,7 @@
             "in": "query",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/OutputType"
+              "$ref": "#/components/schemas/OutputTypeDTO"
             }
           }
         ],
@@ -1575,13 +1575,13 @@
   },
   "components": {
     "schemas": {
-      "CountResponse": {
+      "CountResponseDTO": {
         "type": "object",
         "properties": {
           "lists": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/List"
+              "$ref": "#/components/schemas/ListDTO"
             },
             "nullable": true
           },
@@ -1612,10 +1612,10 @@
         "additionalProperties": false,
         "description": "Partial class for CountResponse to add conversion methods"
       },
-      "CreateSegmentRequest": {
+      "CreateSegmentRequestDTO": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/Segment"
+            "$ref": "#/components/schemas/SegmentDTO"
           },
           {
             "type": "object",
@@ -1633,7 +1633,39 @@
         ],
         "description": "Body class that extends the Segment class."
       },
-      "DataDefinition": {
+      "DataDefinitionCategoryDTO": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryName": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "dataDefinitionDTOSelects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionDTO"
+            },
+            "description": "A list of selects associated with this specific category",
+            "nullable": true
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Partial class for DataDefinitionSelectCategory to add conversions with Domain models"
+      },
+      "DataDefinitionDTO": {
         "type": "object",
         "properties": {
           "fieldId": {
@@ -1663,16 +1695,30 @@
             "nullable": true
           },
           "fieldStatus": {
-            "$ref": "#/components/schemas/DataDefinitionFieldStatus"
+            "$ref": "#/components/schemas/DataDefinitionDTOFieldStatus"
           },
           "fieldValueType": {
             "type": "string",
             "nullable": true
           },
+          "fieldRangeMinValue": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "fieldRangeMaxValue": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "fieldRangeIsFinancial": {
+            "type": "boolean",
+            "nullable": true
+          },
           "fieldValues": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldValueEntryDTO"
             },
             "nullable": true
           },
@@ -1685,7 +1731,7 @@
         "additionalProperties": false,
         "description": "Partial class for DataDefinition to add conversions with Domain models"
       },
-      "DataDefinitionFieldStatus": {
+      "DataDefinitionDTOFieldStatus": {
         "enum": [
           0,
           1,
@@ -1694,27 +1740,15 @@
         "type": "integer",
         "format": "int32"
       },
-      "DataDefinitionSelectCategory": {
+      "FieldValueEntryDTO": {
         "type": "object",
         "properties": {
-          "categoryId": {
+          "code": {
             "type": "string",
             "nullable": true
           },
-          "categoryName": {
+          "displayName": {
             "type": "string",
-            "nullable": true
-          },
-          "categoryDescription": {
-            "type": "string",
-            "nullable": true
-          },
-          "dataDefinitionSelects": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DataDefinition"
-            },
-            "description": "A list of selects associated with this specific category",
             "nullable": true
           },
           "additionalProperties": {
@@ -1724,9 +1758,9 @@
           }
         },
         "additionalProperties": false,
-        "description": "Partial class for DataDefinitionSelectCategory to add conversions with Domain models"
+        "description": "FieldValueEntryDTO represents a data transfer object for field value entries in the API layer. It is used to transfer data between the API and the domain models."
       },
-      "JobCodeCategory": {
+      "JobCodeCategoryDTO": {
         "type": "object",
         "properties": {
           "jobCategoryCode": {
@@ -1760,7 +1794,7 @@
         "additionalProperties": false,
         "description": "JobCodeCategory represents the combination of a job category and job code, along with their descriptions. This is used in the API layer to transfer data related to job codes and categories."
       },
-      "Layout": {
+      "LayoutDTO": {
         "type": "object",
         "properties": {
           "id": {
@@ -1782,7 +1816,7 @@
           "outputFields": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ListOutputField"
+              "$ref": "#/components/schemas/ListOutputFieldDTO"
             },
             "description": "List of recommended output fields for this layout",
             "nullable": true
@@ -1796,48 +1830,7 @@
         "additionalProperties": false,
         "description": "Partial class for Layout to add conversions with Domain models"
       },
-      "List": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ListBase"
-          },
-          {
-            "required": [
-              "status"
-            ],
-            "type": "object",
-            "properties": {
-              "id": {
-                "maximum": 2147483647,
-                "minimum": 1,
-                "type": "integer",
-                "format": "int32"
-              },
-              "clientId": {
-                "type": "integer",
-                "format": "int32",
-                "nullable": true
-              },
-              "status": {
-                "$ref": "#/components/schemas/ListStatus"
-              },
-              "listCountConfiguration": {
-                "$ref": "#/components/schemas/ListCountConfiguration"
-              },
-              "segments": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/Segment"
-                },
-                "nullable": true
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "description": "Partial class for List to add conversions with Domain models"
-      },
-      "ListBase": {
+      "ListBaseDTO": {
         "required": [
           "name"
         ],
@@ -1884,7 +1877,47 @@
         "additionalProperties": false,
         "description": "Base properties for list creation"
       },
-      "ListCount": {
+      "ListCountConfigurationDTO": {
+        "type": "object",
+        "properties": {
+          "typeOfCount": {
+            "$ref": "#/components/schemas/ListCountConfigurationDTOTypeOfCount"
+          },
+          "dedupeType": {
+            "$ref": "#/components/schemas/ListCountConfigurationDTODedupeType"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "ListCountConfiguration is used to configure the count type and dedupe type for a list."
+      },
+      "ListCountConfigurationDTODedupeType": {
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "ListCountConfigurationDTOTypeOfCount": {
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "ListCountDTO": {
         "type": "object",
         "properties": {
           "personnelCount": {
@@ -1909,47 +1942,77 @@
         },
         "additionalProperties": false
       },
-      "ListCountConfiguration": {
-        "type": "object",
-        "properties": {
-          "typeOfCount": {
-            "$ref": "#/components/schemas/ListCountConfigurationTypeOfCount"
+      "ListDTO": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ListBaseDTO"
           },
-          "dedupeType": {
-            "$ref": "#/components/schemas/ListCountConfigurationDedupeType"
-          },
-          "additionalProperties": {
+          {
+            "required": [
+              "status"
+            ],
             "type": "object",
-            "additionalProperties": { },
-            "nullable": true
+            "properties": {
+              "id": {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer",
+                "format": "int32"
+              },
+              "clientId": {
+                "type": "integer",
+                "format": "int32",
+                "nullable": true
+              },
+              "status": {
+                "$ref": "#/components/schemas/ListDTOStatus"
+              },
+              "dateCreated": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true
+              },
+              "numRecords": {
+                "type": "integer",
+                "format": "int32",
+                "nullable": true
+              },
+              "listCountConfigurationDTO": {
+                "$ref": "#/components/schemas/ListCountConfigurationDTO"
+              },
+              "segments": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SegmentDTO"
+                },
+                "nullable": true
+              }
+            },
+            "additionalProperties": false
           }
-        },
-        "additionalProperties": false,
-        "description": "ListCountConfiguration is used to configure the count type and dedupe type for a list."
+        ],
+        "description": "Partial class for List to add conversions with Domain models"
       },
-      "ListCountConfigurationDedupeType": {
+      "ListDTOStatus": {
         "enum": [
           0,
           1,
           2,
           3,
-          4
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
         ],
         "type": "integer",
         "format": "int32"
       },
-      "ListCountConfigurationTypeOfCount": {
-        "enum": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "type": "integer",
-        "format": "int32"
-      },
-      "ListOutputAsync": {
+      "ListOutputAsyncDTO": {
         "required": [
           "pollId",
           "pollUri"
@@ -1972,7 +2035,7 @@
             "format": "uuid"
           },
           "status": {
-            "$ref": "#/components/schemas/ListOutputAsyncStatus"
+            "$ref": "#/components/schemas/ListOutputAsyncDTOStatus"
           },
           "createdAt": {
             "type": "string",
@@ -1988,7 +2051,7 @@
         },
         "additionalProperties": false
       },
-      "ListOutputAsyncStatus": {
+      "ListOutputAsyncDTOStatus": {
         "enum": [
           0,
           1,
@@ -1998,40 +2061,7 @@
         "type": "integer",
         "format": "int32"
       },
-      "ListOutputField": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ListOutputFieldBase"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "integer",
-                "description": "Unique identifier for this output field configuration",
-                "format": "int32"
-              },
-              "fieldDisplayName": {
-                "type": "string",
-                "description": "Display name of DataDefinition field",
-                "nullable": true
-              },
-              "fieldOutputName": {
-                "type": "string",
-                "description": "Database name of DataDefinition field",
-                "nullable": true
-              },
-              "fieldDescription": {
-                "type": "string",
-                "nullable": true
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "description": "Partial class for ListOutputField to add conversions with Domain models"
-      },
-      "ListOutputFieldBase": {
+      "ListOutputFieldBaseDTO": {
         "type": "object",
         "properties": {
           "fieldId": {
@@ -2064,26 +2094,40 @@
         "additionalProperties": false,
         "description": "Base properties for list output field creation/update"
       },
-      "ListStatus": {
-        "enum": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12
+      "ListOutputFieldDTO": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ListOutputFieldBaseDTO"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "Unique identifier for this output field configuration",
+                "format": "int32"
+              },
+              "fieldDisplayName": {
+                "type": "string",
+                "description": "Display name of DataDefinitionDTO field",
+                "nullable": true
+              },
+              "fieldOutputName": {
+                "type": "string",
+                "description": "Database name of DataDefinitionDTO field",
+                "nullable": true
+              },
+              "fieldDescription": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "additionalProperties": false
+          }
         ],
-        "type": "integer",
-        "format": "int32"
+        "description": "Partial class for ListOutputField to add conversions with Domain models"
       },
-      "OutputFieldsResortRequest": {
+      "OutputFieldsResortRequestDTO": {
         "required": [
           "fieldIds"
         ],
@@ -2106,7 +2150,7 @@
         "additionalProperties": false,
         "description": "A collection of field ids"
       },
-      "OutputType": {
+      "OutputTypeDTO": {
         "enum": [
           0,
           1,
@@ -2119,7 +2163,7 @@
       "Response": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/ListOutputAsync"
+            "$ref": "#/components/schemas/ListOutputAsyncDTO"
           },
           {
             "type": "object",
@@ -2142,7 +2186,7 @@
         "type": "integer",
         "format": "int32"
       },
-      "Segment": {
+      "SegmentDTO": {
         "required": [
           "name"
         ],
@@ -2159,7 +2203,7 @@
           "segmentDetails": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/SegmentDetailBase"
+              "$ref": "#/components/schemas/SegmentDetailBaseDTO"
             },
             "description": "A list of predicates which are used to develop a sub-set of the production data.",
             "nullable": true
@@ -2173,29 +2217,23 @@
         "additionalProperties": false,
         "description": "Partial class for Segment to add conversions with Domain models"
       },
-      "SegmentDetailBase": {
-        "required": [
-          "ids"
-        ],
+      "SegmentDetailBaseDTO": {
         "type": "object",
         "properties": {
-          "ids": {
-            "type": "array",
-            "items": {
-              "type": "integer",
-              "format": "int32"
-            },
-            "description": "A list of List Segment Detail IDs"
+          "id": {
+            "type": "integer",
+            "description": "The segment detail ID",
+            "format": "int32"
           },
-          "dataDefinition": {
-            "$ref": "#/components/schemas/DataDefinition"
+          "dataDefinitionDTO": {
+            "$ref": "#/components/schemas/DataDefinitionDTO"
           },
           "status": {
             "type": "string",
             "nullable": true
           },
           "restriction": {
-            "$ref": "#/components/schemas/SegmentDetailBaseRestriction"
+            "$ref": "#/components/schemas/SegmentDetailBaseDTORestriction"
           },
           "additionalProperties": {
             "type": "object",
@@ -2206,7 +2244,7 @@
         "additionalProperties": false,
         "description": "Partial class for SegmentDetailBase to add conversions with Domain models"
       },
-      "SegmentDetailBaseRestriction": {
+      "SegmentDetailBaseDTORestriction": {
         "enum": [
           0,
           1
@@ -2214,16 +2252,16 @@
         "type": "integer",
         "format": "int32"
       },
-      "SegmentDetailDiscrete": {
+      "SegmentDetailDiscreteDTO": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/SegmentDetailBase"
+            "$ref": "#/components/schemas/SegmentDetailBaseDTO"
           },
           {
             "type": "object",
             "properties": {
               "segmentSubType": {
-                "$ref": "#/components/schemas/SegmentDetailDiscreteSegmentSubType"
+                "$ref": "#/components/schemas/SegmentDetailDiscreteDTOSegmentSubType"
               },
               "values": {
                 "type": "array",
@@ -2239,7 +2277,7 @@
         ],
         "description": "SegmentDetailDiscrete class representing a Discrete segment detail (derived from SegmentDetailBase) in the API layer."
       },
-      "SegmentDetailDiscreteSegmentSubType": {
+      "SegmentDetailDiscreteDTOSegmentSubType": {
         "enum": [
           0,
           1,
@@ -2250,16 +2288,16 @@
         "type": "integer",
         "format": "int32"
       },
-      "SegmentDetailJobTitle": {
+      "SegmentDetailJobTitleDTO": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/SegmentDetailBase"
+            "$ref": "#/components/schemas/SegmentDetailBaseDTO"
           },
           {
             "type": "object",
             "properties": {
               "segmentSubType": {
-                "$ref": "#/components/schemas/SegmentDetailJobTitleSegmentSubType"
+                "$ref": "#/components/schemas/SegmentDetailJobTitleDTOSegmentSubType"
               },
               "jobCodes": {
                 "type": "array",
@@ -2276,23 +2314,23 @@
         ],
         "description": "SegmentDetailJobCode class representing a JobCode segment detail (derived from SegmentDetailBase) in the API layer."
       },
-      "SegmentDetailJobTitleSegmentSubType": {
+      "SegmentDetailJobTitleDTOSegmentSubType": {
         "enum": [
           0
         ],
         "type": "integer",
         "format": "int32"
       },
-      "SegmentDetailRange": {
+      "SegmentDetailRangeDTO": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/SegmentDetailBase"
+            "$ref": "#/components/schemas/SegmentDetailBaseDTO"
           },
           {
             "type": "object",
             "properties": {
               "segmentSubType": {
-                "$ref": "#/components/schemas/SegmentDetailRangeSegmentSubType"
+                "$ref": "#/components/schemas/SegmentDetailRangeDTOSegmentSubType"
               },
               "lowValue": {
                 "type": "string",
@@ -2310,7 +2348,7 @@
         ],
         "description": "SegmentDetailRange class representing a Range segment detail (derived from SegmentDetailBase) in the API layer."
       },
-      "SegmentDetailRangeSegmentSubType": {
+      "SegmentDetailRangeDTOSegmentSubType": {
         "enum": [
           0,
           1
@@ -2318,16 +2356,16 @@
         "type": "integer",
         "format": "int32"
       },
-      "SegmentDetailSuppression": {
+      "SegmentDetailSuppressionDTO": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/SegmentDetailBase"
+            "$ref": "#/components/schemas/SegmentDetailBaseDTO"
           },
           {
             "type": "object",
             "properties": {
               "segmentSubType": {
-                "$ref": "#/components/schemas/SegmentDetailSuppressionSegmentSubType"
+                "$ref": "#/components/schemas/SegmentDetailSuppressionDTOSegmentSubType"
               },
               "instUids": {
                 "type": "array",
@@ -2359,7 +2397,7 @@
         ],
         "description": "SegmentDetailSuppression class representing a Suppression segment detail (derived from SegmentDetailBase) in the API layer."
       },
-      "SegmentDetailSuppressionSegmentSubType": {
+      "SegmentDetailSuppressionDTOSegmentSubType": {
         "enum": [
           0,
           1
@@ -2367,10 +2405,10 @@
         "type": "integer",
         "format": "int32"
       },
-      "SegmentDetailZipRadius": {
+      "SegmentDetailZipRadiusDTO": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/SegmentDetailBase"
+            "$ref": "#/components/schemas/SegmentDetailBaseDTO"
           },
           {
             "type": "object",
@@ -2394,7 +2432,7 @@
         ],
         "description": "SegmentDetailZipRadius class representing a ZipRadius segment detail (derived from SegmentDetailBase) in the API layer."
       },
-      "SegmentsResortRequest": {
+      "SegmentsResortRequestDTO": {
         "required": [
           "segmentIds"
         ],

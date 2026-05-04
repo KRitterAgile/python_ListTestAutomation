@@ -52,7 +52,7 @@ def updated_list(client, list_id) -> dict:
         "Description": UPDATE_LIST_DESCRIPTION,
         "UserId": UPDATE_LIST_USER_ID,
         "ClientId": UPDATE_LIST_CLIENT_ID,
-        "ListCountConfiguration": {"TypeOfCount": "BOTH", "DedupeType": "PERS"},
+        "ListCountConfigurationDTO": {"TypeOfCount": "BOTH", "DedupeType": "PERS"},
         "PricingModel": "STANDARD",
         "Layout": "2042",
     }
@@ -89,11 +89,11 @@ def segment_2_id(segment_2) -> int:
 def segment_detail_discrete(client, segment_1_id) -> dict:
     payload = {
         "SegmentId": segment_1_id,
-        "Ids": [0],
+        "Id": 0,
         "SegmentType": "DISCRETE",
         "SegmentSubType": "PERSONNEL",
         "Values": ["16", "18"],
-        "DataDefinition": {"FieldId": 75},
+        "DataDefinitionDTO": {"FieldId": 75},
         "Restriction": "Include",
     }
     response = client.post(f"/segment/{segment_1_id}/segment-detail", json=payload)
@@ -103,14 +103,14 @@ def segment_detail_discrete(client, segment_1_id) -> dict:
 
 @pytest.fixture(scope="session")
 def segment_detail_discrete_id(segment_detail_discrete) -> int:
-    return segment_detail_discrete["Ids"][0]
+    return segment_detail_discrete["Id"]
 
 
 @pytest.fixture(scope="session")
 def segment_detail_range(client, segment_2_id) -> dict:
     payload = {
         "SegmentId": segment_2_id,
-        "Ids": [0],
+        "Id": 0,
         "SegmentType": "RANGE",
         "LowValue": "30000",
         "HighValue": "60000",
@@ -124,14 +124,14 @@ def segment_detail_range(client, segment_2_id) -> dict:
 
 @pytest.fixture(scope="session")
 def segment_detail_range_id(segment_detail_range) -> int:
-    return segment_detail_range["Ids"][0]
+    return segment_detail_range["Id"]
 
 
 @pytest.fixture(scope="session")
 def segment_detail_zip_radius(client, segment_2_id) -> dict:
     payload = {
         "SegmentId": segment_2_id,
-        "Ids": [0],
+        "Id": 0,
         "SegmentType": "ZIPRADIUS",
         "ZipCode": "54703",
         "Radius": "50",
@@ -145,7 +145,7 @@ def segment_detail_zip_radius(client, segment_2_id) -> dict:
 
 @pytest.fixture(scope="session")
 def segment_detail_zip_radius_id(segment_detail_zip_radius) -> int:
-    return segment_detail_zip_radius["Ids"][0]
+    return segment_detail_zip_radius["Id"]
 
 
 @pytest.fixture(scope="session")
