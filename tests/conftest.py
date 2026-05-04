@@ -59,3 +59,102 @@ def updated_list(client, list_id) -> dict:
     response = client.put("/list", json=payload)
     assert response.status_code == 200, f"List update failed: {response.text}"
     yield response.json()
+
+
+@pytest.fixture(scope="session")
+def segment_1(client, list_id) -> dict:
+    response = client.post(f"/list/{list_id}/segment", json={"ListId": list_id, "Name": "Buildings"})
+    assert response.status_code == 200, f"Segment 1 creation failed: {response.text}"
+    yield response.json()
+
+
+@pytest.fixture(scope="session")
+def segment_1_id(segment_1) -> int:
+    return segment_1["Id"]
+
+
+@pytest.fixture(scope="session")
+def segment_2(client, list_id) -> dict:
+    response = client.post(f"/list/{list_id}/segment", json={"ListId": list_id, "Name": "Segment 2"})
+    assert response.status_code == 200, f"Segment 2 creation failed: {response.text}"
+    yield response.json()
+
+
+@pytest.fixture(scope="session")
+def segment_2_id(segment_2) -> int:
+    return segment_2["Id"]
+
+
+@pytest.fixture(scope="session")
+def segment_detail_discrete(client, segment_1_id) -> dict:
+    payload = {
+        "SegmentId": segment_1_id,
+        "Ids": [0],
+        "SegmentType": "DISCRETE",
+        "SegmentSubType": "PERSONNEL",
+        "Values": ["16", "18"],
+        "DataDefinition": {"FieldId": 75},
+        "Restriction": "Include",
+    }
+    response = client.post(f"/segment/{segment_1_id}/segment-detail", json=payload)
+    assert response.status_code == 200, f"Discrete segment detail creation failed: {response.text}"
+    yield response.json()
+
+
+@pytest.fixture(scope="session")
+def segment_detail_discrete_id(segment_detail_discrete) -> int:
+    return segment_detail_discrete["Ids"][0]
+
+
+@pytest.fixture(scope="session")
+def segment_detail_range(client, segment_2_id) -> dict:
+    payload = {
+        "SegmentId": segment_2_id,
+        "Ids": [0],
+        "SegmentType": "RANGE",
+        "LowValue": "30000",
+        "HighValue": "60000",
+        "DataDefinition": {"FieldId": 193},
+        "Restriction": "Include",
+    }
+    response = client.post(f"/segment/{segment_2_id}/segment-detail", json=payload)
+    assert response.status_code == 200, f"Range segment detail creation failed: {response.text}"
+    yield response.json()
+
+
+@pytest.fixture(scope="session")
+def segment_detail_range_id(segment_detail_range) -> int:
+    return segment_detail_range["Ids"][0]
+
+
+@pytest.fixture(scope="session")
+def segment_detail_zip_radius(client, segment_2_id) -> dict:
+    payload = {
+        "SegmentId": segment_2_id,
+        "Ids": [0],
+        "SegmentType": "ZIPRADIUS",
+        "ZipCode": "54703",
+        "Radius": "50",
+        "DataDefinition": {"FieldId": 204},
+        "Restriction": "Include",
+    }
+    response = client.post(f"/segment/{segment_2_id}/segment-detail", json=payload)
+    assert response.status_code == 200, f"Zip radius segment detail creation failed: {response.text}"
+    yield response.json()
+
+
+@pytest.fixture(scope="session")
+def segment_detail_zip_radius_id(segment_detail_zip_radius) -> int:
+    return segment_detail_zip_radius["Ids"][0]
+
+
+@pytest.fixture(scope="session")
+def output_field(client, list_id) -> dict:
+    response = client.post(f"/list/{list_id}/output-field", json={"fieldId": 75})
+    assert response.status_code == 200, f"Output field creation failed: {response.text}"
+    yield response.json()
+
+
+@pytest.fixture(scope="session")
+def output_field_id(output_field) -> int:
+    return output_field["Id"]

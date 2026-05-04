@@ -1,0 +1,2422 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Licensed Data Update API",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/list": {
+      "post": {
+        "tags": [
+          "List"
+        ],
+        "requestBody": {
+          "description": "Creates a list & returns the constructed object",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListBase"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListBase"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListBase"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListBase"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/List"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/List"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/List"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "List"
+        ],
+        "requestBody": {
+          "description": "Updates a list & returns the constructed object",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/List"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/List"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/List"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/List"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/List"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/List"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/List"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/list/{id}": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Get a list by Id",
+        "description": "Retrieves a specific list and all its details",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the list to retrieve",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/List"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/List"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/List"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/lists": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Get lists with optional filtering",
+        "description": "Retrieves a collection of lists with optional filtering by userId or clientId",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "description": "Filter lists by user Id",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "clientId",
+            "in": "query",
+            "description": "Filter lists by client Id",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of lists to return",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of lists to skip for pagination",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/segment": {
+      "post": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Create a new segment",
+        "description": "Creates a new segment within a specific list",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "ID of the parent list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Segment to create (must include ListId)",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSegmentRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSegmentRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSegmentRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSegmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Segment"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Segment"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Segment"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Update a segment",
+        "description": "Updates an existing segment",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "ID of the parent list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Updated segment data",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Segment"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Segment"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Segment"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Segment"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Segment"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Segment"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Segment"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/segment/{id}": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Get a segment by Id",
+        "description": "Retrieves a specific segment and all its details",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the segment to retrieve",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "ID of the parent list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Segment"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Segment"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Segment"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Delete a segment",
+        "description": "Deletes a segment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the segment to delete",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "ID of the parent list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/segment/{id}/copy": {
+      "post": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Copy a segment",
+        "description": "Creates a copy of an existing segment with all its segment details.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the segment to copy",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "ID of the parent list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Segment"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Segment"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Segment"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/segments/resort": {
+      "put": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Re-sort segments",
+        "description": "Adjusts the sort order of segments for a specific list by providing an ordered list of segment IDs",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "The ID of the list whose segments should be re-sorted",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentsResortRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentsResortRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentsResortRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentsResortRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Segment"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Segment"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Segment"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/segment/{segmentId}/segment-detail": {
+      "post": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Create a new segment detail",
+        "description": "Creates a new segment detail within a specific segment",
+        "parameters": [
+          {
+            "name": "segmentId",
+            "in": "path",
+            "description": "ID of the segment",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Segment detail to create (must include SegmentId)",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentDetailBase"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentDetailBase"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentDetailBase"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentDetailBase"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SegmentDetailBase"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SegmentDetailBase"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SegmentDetailBase"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Update a segment detail",
+        "description": "Updates an existing segment detail",
+        "parameters": [
+          {
+            "name": "segmentId",
+            "in": "path",
+            "description": "ID of the segment",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Updated segment detail data",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentDetailBase"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentDetailBase"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentDetailBase"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentDetailBase"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SegmentDetailBase"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SegmentDetailBase"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SegmentDetailBase"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/segment/{segmentId}/segment-detail/{id}": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Get a segment detail by Id",
+        "description": "Retrieves a specific segment detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Id of the segment detail to retrieve",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "segmentId",
+            "in": "path",
+            "description": "ID of the segment",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SegmentDetailBase"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SegmentDetailBase"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SegmentDetailBase"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Delete a segment detail",
+        "description": "Deletes a segment detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the segment detail to delete",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "segmentId",
+            "in": "path",
+            "description": "ID of the segment",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/output-fields": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Get all output fields for a list",
+        "description": "Retrieves all output fields configured for a specific list",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "ID of the list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ListOutputField"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ListOutputField"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ListOutputField"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/output-field": {
+      "post": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Create a new output field",
+        "description": "Creates a new output field configuration for a specific list",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "ID of the list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Output field to create",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListOutputFieldBase"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListOutputFieldBase"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListOutputFieldBase"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListOutputFieldBase"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOutputField"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOutputField"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOutputField"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/output-field/{fieldId}": {
+      "delete": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Delete an output field",
+        "description": "Deletes an output field configuration",
+        "parameters": [
+          {
+            "name": "fieldId",
+            "in": "path",
+            "description": "Id of the Data def. field",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "Id of the list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/output-fields/resort": {
+      "put": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Re-sort output fields",
+        "description": "Adjusts the sort order of output fields for a specific list by providing an ordered list of field IDs",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "The ID of the list whose output fields should be re-sorted",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutputFieldsResortRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutputFieldsResortRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutputFieldsResortRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutputFieldsResortRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ListOutputField"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ListOutputField"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ListOutputField"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data-definition/active": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Get all active Data Definition data-points",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataDefinition"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataDefinition"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataDefinition"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data-definition/active/categories": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Gets the list of segment detail (select) categories",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataDefinitionSelectCategory"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataDefinitionSelectCategory"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataDefinitionSelectCategory"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/job-categories-codes/active": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Gets the list of job codes and associated categories",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/JobCodeCategory"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/JobCodeCategory"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/JobCodeCategory"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/layouts": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Get all layouts",
+        "description": "Retrieves all available layouts with their recommended output fields",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "description": "Filter layouts by category",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Layout"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Layout"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Layout"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/layout/{id}": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Get layout by id",
+        "description": "Retrieves a specific layout by its id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The id of the layout to retrieve",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Layout"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Layout"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Layout"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/count": {
+      "post": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Run a list for a count of personnel and institutions",
+        "description": "Runs a list for counts and returns the total number of personnel & institutions associated with the current list definition.\r\n\r\n- A list in any state can be run for counts. This means that no selects must be present.\r\n\r\n- Count operations can be defined using parameters to this endpoint.\r\n\r\n- The last count operation is saved on the list definition for future reference.\r\n\r\n- A count does not need to be run before the list is output.",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "The unique identifier of the list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Configuration Object for how the list will be counted.\r\n            \r\nThis will be saved onto the list object and will later show up at /list",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListCountConfiguration"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListCountConfiguration"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListCountConfiguration"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListCountConfiguration"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCount"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCount"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCount"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/output/sync": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Stream list output records using Server-Sent Events (SSE)",
+        "description": "Establishes a Server-Sent Events (SSE) connection to stream list output records as they are generated.\r\n\r\nEach event will contain a single record from the list.\r\n\r\n- The client should keep this connection open to receive all records.\r\n\r\n- No pagination parameters are needed as data is streamed continuously.",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "The unique identifier of the list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/output/async/start": {
+      "post": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Run a list for output and recieve a Uri to fetch the file later",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "The unique identifier of the list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Configuration Object for how the list will be counted while performing the output.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListCountConfiguration"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListCountConfiguration"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListCountConfiguration"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListCountConfiguration"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOutputAsync"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOutputAsync"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOutputAsync"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/output/async/poll": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Check the status of an async list output operation",
+        "description": "Polls the current status of a previously started async output operation",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "The unique identifier of the list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pollId",
+            "in": "query",
+            "description": "The poll ID returned from the start operation",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/output/async/fetch": {
+      "get": {
+        "tags": [
+          "List"
+        ],
+        "summary": "Fetch the completed output file",
+        "description": "Downloads the generated output file from a completed async operation",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "The unique identifier of the list",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pollId",
+            "in": "query",
+            "description": "The poll ID returned from the start operation",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "outputType",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/OutputType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/list/{listId}/output/stream": {
+      "get": {
+        "tags": [
+          "ListStreaming"
+        ],
+        "summary": "Streams data from the specified list as a server-sent events (SSE) stream.",
+        "description": "This method sets the response content type to \"text/event-stream\" and streams data in\r\n            the Server-Sent Events (SSE) format. Each data item is serialized to JSON and sent as an SSE event. The\r\n            client can consume the stream incrementally as data becomes available.",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "description": "The unique identifier of the list whose data will be streamed.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CountResponse": {
+        "type": "object",
+        "properties": {
+          "lists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/List"
+            },
+            "nullable": true
+          },
+          "total": {
+            "type": "integer",
+            "description": "Total number of lists matching the criteria",
+            "format": "int32",
+            "nullable": true
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of lists returned",
+            "format": "int32",
+            "nullable": true
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of lists skipped",
+            "format": "int32",
+            "nullable": true
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Partial class for CountResponse to add conversion methods"
+      },
+      "CreateSegmentRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Segment"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "listId": {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer",
+                "description": "ID of the list this segment belongs to",
+                "format": "int32"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Body class that extends the Segment class."
+      },
+      "DataDefinition": {
+        "type": "object",
+        "properties": {
+          "fieldId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "fieldDisplayName": {
+            "type": "string",
+            "nullable": true
+          },
+          "fieldOutputName": {
+            "type": "string",
+            "nullable": true
+          },
+          "fieldDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "fieldSortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "fieldEntityType": {
+            "type": "string",
+            "nullable": true
+          },
+          "fieldStatus": {
+            "$ref": "#/components/schemas/DataDefinitionFieldStatus"
+          },
+          "fieldValueType": {
+            "type": "string",
+            "nullable": true
+          },
+          "fieldValues": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Partial class for DataDefinition to add conversions with Domain models"
+      },
+      "DataDefinitionFieldStatus": {
+        "enum": [
+          0,
+          1,
+          2
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "DataDefinitionSelectCategory": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryName": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "dataDefinitionSelects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataDefinition"
+            },
+            "description": "A list of selects associated with this specific category",
+            "nullable": true
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Partial class for DataDefinitionSelectCategory to add conversions with Domain models"
+      },
+      "JobCodeCategory": {
+        "type": "object",
+        "properties": {
+          "jobCategoryCode": {
+            "type": "integer",
+            "description": "Identifier for the job category",
+            "format": "int32",
+            "nullable": true
+          },
+          "jobCategoryDesc": {
+            "type": "string",
+            "description": "Name of the job category",
+            "nullable": true
+          },
+          "jobCode": {
+            "type": "integer",
+            "description": "Identifier for the job code",
+            "format": "int32",
+            "nullable": true
+          },
+          "jobCodeDesc": {
+            "type": "string",
+            "description": "Name of the job code",
+            "nullable": true
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "JobCodeCategory represents the combination of a job category and job code, along with their descriptions. This is used in the API layer to transfer data related to job codes and categories."
+      },
+      "Layout": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Unique identifier for the layout",
+            "format": "int32",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the layout",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the layout's purpose",
+            "nullable": true
+          },
+          "outputFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListOutputField"
+            },
+            "description": "List of recommended output fields for this layout",
+            "nullable": true
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Partial class for Layout to add conversions with Domain models"
+      },
+      "List": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ListBase"
+          },
+          {
+            "required": [
+              "status"
+            ],
+            "type": "object",
+            "properties": {
+              "id": {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer",
+                "format": "int32"
+              },
+              "clientId": {
+                "type": "integer",
+                "format": "int32",
+                "nullable": true
+              },
+              "status": {
+                "$ref": "#/components/schemas/ListStatus"
+              },
+              "listCountConfiguration": {
+                "$ref": "#/components/schemas/ListCountConfiguration"
+              },
+              "segments": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Segment"
+                },
+                "nullable": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Partial class for List to add conversions with Domain models"
+      },
+      "ListBase": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "userId": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "layout": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "visibility": {
+            "type": "string",
+            "nullable": true
+          },
+          "pricingModel": {
+            "type": "string",
+            "nullable": true
+          },
+          "group": {
+            "type": "string",
+            "nullable": true
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Base properties for list creation"
+      },
+      "ListCount": {
+        "type": "object",
+        "properties": {
+          "personnelCount": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer",
+            "description": "Number of personnel in the list",
+            "format": "int32"
+          },
+          "institutionCount": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer",
+            "description": "Number of institutions in the list",
+            "format": "int32"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ListCountConfiguration": {
+        "type": "object",
+        "properties": {
+          "typeOfCount": {
+            "$ref": "#/components/schemas/ListCountConfigurationTypeOfCount"
+          },
+          "dedupeType": {
+            "$ref": "#/components/schemas/ListCountConfigurationDedupeType"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "ListCountConfiguration is used to configure the count type and dedupe type for a list."
+      },
+      "ListCountConfigurationDedupeType": {
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "ListCountConfigurationTypeOfCount": {
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "ListOutputAsync": {
+        "required": [
+          "pollId",
+          "pollUri"
+        ],
+        "type": "object",
+        "properties": {
+          "listId": {
+            "type": "integer",
+            "description": "ID of the list being processed",
+            "format": "int32"
+          },
+          "pollUri": {
+            "type": "string",
+            "description": "URI to poll for operation status and results",
+            "format": "uri"
+          },
+          "pollId": {
+            "type": "string",
+            "description": "Unique identifier for tracking this sync operation",
+            "format": "uuid"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ListOutputAsyncStatus"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the sync operation was initiated",
+            "format": "date-time",
+            "nullable": true
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ListOutputAsyncStatus": {
+        "enum": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "ListOutputField": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ListOutputFieldBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "Unique identifier for this output field configuration",
+                "format": "int32"
+              },
+              "fieldDisplayName": {
+                "type": "string",
+                "description": "Display name of DataDefinition field",
+                "nullable": true
+              },
+              "fieldOutputName": {
+                "type": "string",
+                "description": "Database name of DataDefinition field",
+                "nullable": true
+              },
+              "fieldDescription": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Partial class for ListOutputField to add conversions with Domain models"
+      },
+      "ListOutputFieldBase": {
+        "type": "object",
+        "properties": {
+          "fieldId": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "description": "ID of the field to include in output",
+            "format": "int32"
+          },
+          "sortOrder": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Sort order for this field in the output",
+            "format": "int32",
+            "nullable": true
+          },
+          "listId": {
+            "type": "integer",
+            "description": "Id of the list this output field belongs to",
+            "format": "int32",
+            "nullable": true
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Base properties for list output field creation/update"
+      },
+      "ListStatus": {
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "OutputFieldsResortRequest": {
+        "required": [
+          "fieldIds"
+        ],
+        "type": "object",
+        "properties": {
+          "fieldIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "Ordered list of field IDs that determines the order of which they are in"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A collection of field ids"
+      },
+      "OutputType": {
+        "enum": [
+          0,
+          1,
+          2
+        ],
+        "type": "integer",
+        "description": "Allows a caller of the API to designate if they want the output to include institutions, personnel, or both combined.",
+        "format": "int32"
+      },
+      "Response": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ListOutputAsync"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "$ref": "#/components/schemas/ResponseStatus"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ResponseStatus": {
+        "enum": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "Segment": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "segmentDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SegmentDetailBase"
+            },
+            "description": "A list of predicates which are used to develop a sub-set of the production data.",
+            "nullable": true
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Partial class for Segment to add conversions with Domain models"
+      },
+      "SegmentDetailBase": {
+        "required": [
+          "ids"
+        ],
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "A list of List Segment Detail IDs"
+          },
+          "dataDefinition": {
+            "$ref": "#/components/schemas/DataDefinition"
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "restriction": {
+            "$ref": "#/components/schemas/SegmentDetailBaseRestriction"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Partial class for SegmentDetailBase to add conversions with Domain models"
+      },
+      "SegmentDetailBaseRestriction": {
+        "enum": [
+          0,
+          1
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "SegmentDetailDiscrete": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SegmentDetailBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "segmentSubType": {
+                "$ref": "#/components/schemas/SegmentDetailDiscreteSegmentSubType"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "List of discrete values",
+                "nullable": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "SegmentDetailDiscrete class representing a Discrete segment detail (derived from SegmentDetailBase) in the API layer."
+      },
+      "SegmentDetailDiscreteSegmentSubType": {
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "SegmentDetailJobTitle": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SegmentDetailBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "segmentSubType": {
+                "$ref": "#/components/schemas/SegmentDetailJobTitleSegmentSubType"
+              },
+              "jobCodes": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "description": "List of job codes",
+                "nullable": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "SegmentDetailJobCode class representing a JobCode segment detail (derived from SegmentDetailBase) in the API layer."
+      },
+      "SegmentDetailJobTitleSegmentSubType": {
+        "enum": [
+          0
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "SegmentDetailRange": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SegmentDetailBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "segmentSubType": {
+                "$ref": "#/components/schemas/SegmentDetailRangeSegmentSubType"
+              },
+              "lowValue": {
+                "type": "string",
+                "description": "Low range value",
+                "nullable": true
+              },
+              "highValue": {
+                "type": "string",
+                "description": "High range value",
+                "nullable": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "SegmentDetailRange class representing a Range segment detail (derived from SegmentDetailBase) in the API layer."
+      },
+      "SegmentDetailRangeSegmentSubType": {
+        "enum": [
+          0,
+          1
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "SegmentDetailSuppression": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SegmentDetailBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "segmentSubType": {
+                "$ref": "#/components/schemas/SegmentDetailSuppressionSegmentSubType"
+              },
+              "instUids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "List of Inst UIDs to supress / include on",
+                "nullable": true
+              },
+              "persUids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "List of Pers UIDs to supress / include on",
+                "nullable": true
+              },
+              "emails": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "List of emails to perform supression / inclusion on",
+                "nullable": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "SegmentDetailSuppression class representing a Suppression segment detail (derived from SegmentDetailBase) in the API layer."
+      },
+      "SegmentDetailSuppressionSegmentSubType": {
+        "enum": [
+          0,
+          1
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "SegmentDetailZipRadius": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SegmentDetailBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "zipCode": {
+                "pattern": "^\\d{5}(-\\d{4})?$",
+                "type": "string",
+                "description": "Center ZIP code",
+                "nullable": true
+              },
+              "radius": {
+                "minimum": 0,
+                "type": "number",
+                "description": "Radius in miles",
+                "format": "double",
+                "nullable": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "SegmentDetailZipRadius class representing a ZipRadius segment detail (derived from SegmentDetailBase) in the API layer."
+      },
+      "SegmentsResortRequest": {
+        "required": [
+          "segmentIds"
+        ],
+        "type": "object",
+        "properties": {
+          "segmentIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": "Ordered list of segment IDs that determines the sequence"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": { },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A list of segment ids"
+      }
+    }
+  }
+}
