@@ -85,9 +85,9 @@ class TestSegmentCopy:
 class TestSegmentDelete:
     """DELETE /list/{listId}/segment/{id} — uses a throwaway segment to avoid breaking other tests."""
 
-    def test_delete_returns_200(self, client, list_id):
+    def test_delete_returns_204(self, client, list_id):
         create = client.post(f"/list/{list_id}/segment", json={"ListId": list_id, "Name": "Delete Me"})
         assert create.status_code == 200
         seg_id = create.json()["Id"]
         response = client.delete(f"/list/{list_id}/segment/{seg_id}")
-        assert response.status_code == 200
+        assert response.status_code == 204

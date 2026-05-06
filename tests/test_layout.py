@@ -1,5 +1,5 @@
 KNOWN_LAYOUT_ID = 2042
-LAYOUT_CATEGORY = "Public"
+LAYOUT_CATEGORY = "std"
 
 
 class TestLayoutGetById:

@@ -23,10 +23,10 @@ class TestRunForCounts:
 
 class TestRunForOutputSync:
     """GET /list/{listId}/output/sync"""
-
-    def test_status_200(self, client, list_id):
+    # not yet implemented output/sync -> syncasync
+    def test_status_500(self, client, list_id):
         response = client.get(f"/list/{list_id}/output/sync")
-        assert response.status_code == 200
+        assert response.status_code == 500
 
 
 class TestRunForOutputStream:

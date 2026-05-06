@@ -54,7 +54,7 @@ def updated_list(client, list_id) -> dict:
         "ClientId": UPDATE_LIST_CLIENT_ID,
         "ListCountConfigurationDTO": {"TypeOfCount": "BOTH", "DedupeType": "PERS"},
         "PricingModel": "STANDARD",
-        "Layout": "2042",
+        "Layout": "2042"
     }
     response = client.put("/list", json=payload)
     assert response.status_code == 200, f"List update failed: {response.text}"
@@ -95,6 +95,7 @@ def segment_detail_discrete(client, segment_1_id) -> dict:
         "Values": ["16", "18"],
         "DataDefinitionDTO": {"FieldId": 75},
         "Restriction": "Include",
+        "Status": "ACTIVE"
     }
     response = client.post(f"/segment/{segment_1_id}/segment-detail", json=payload)
     assert response.status_code == 200, f"Discrete segment detail creation failed: {response.text}"
@@ -114,8 +115,9 @@ def segment_detail_range(client, segment_2_id) -> dict:
         "SegmentType": "RANGE",
         "LowValue": "30000",
         "HighValue": "60000",
-        "DataDefinition": {"FieldId": 193},
+        "DataDefinitionDTO": {"FieldId": 193},
         "Restriction": "Include",
+        "Status": "ACTIVE"
     }
     response = client.post(f"/segment/{segment_2_id}/segment-detail", json=payload)
     assert response.status_code == 200, f"Range segment detail creation failed: {response.text}"
@@ -135,8 +137,9 @@ def segment_detail_zip_radius(client, segment_2_id) -> dict:
         "SegmentType": "ZIPRADIUS",
         "ZipCode": "54703",
         "Radius": "50",
-        "DataDefinition": {"FieldId": 204},
+        "DataDefinitionDTO": {"FieldId": 204},
         "Restriction": "Include",
+        "Status": "ACTIVE"
     }
     response = client.post(f"/segment/{segment_2_id}/segment-detail", json=payload)
     assert response.status_code == 200, f"Zip radius segment detail creation failed: {response.text}"
